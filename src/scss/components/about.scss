@@ -1,0 +1,156 @@
+.about {
+    background-color: #1E1E1E;
+    padding: 90px 0;
+    scroll-margin: 20px;
+    &__container {}
+    &__title {
+        margin-top: 64px;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+    }
+    &__title-row {
+        text-align: center;
+        @include notFirst {
+            color: #989898;
+        }
+    }
+    &__registry {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        gap: 8px;
+        margin: 32px auto 0 auto;
+        width: fit-content;
+    }
+    &__registry-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    &__registry-title {}
+    &__registry-text {
+        color: #878787;
+    }
+    &__registry-icon {}
+    &__cards {
+        margin-top: 60px;
+        display: flex;
+        align-items: start;
+        gap: 30px;
+        perspective: 600px;
+    }
+    &__card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 360px;
+        width: 100%;
+        &:last-child {
+            margin-top: 60px;
+        }
+        &_second {
+            .about {
+                &__card-icon {
+                    right: unset;
+                    left: 32px;
+                }
+            }
+        }
+    }
+    &__card-icon {
+        position: absolute;
+        top: 32px;
+        right: 32px;
+        pointer-events: none;
+    }
+    &__card-title {
+        font-weight: 700;
+        margin: 0;
+        pointer-events: none;
+    }
+    &__card-text {
+        pointer-events: none;
+    }
+    &__card-front {
+        padding: 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 8px;
+    }
+    &__card-back {
+        padding: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        color: black;
+        gap: 8px;
+        .about {
+            &__card-icon {
+                filter: invert(1);
+            }
+        }
+    }
+}
+
+@include media($tablet) {
+    .about {
+        padding: 90px 0 40px 0;
+        &__card-front {
+            padding: 30px;
+        }
+    }
+}
+
+@include media($mobile) {
+    .about {
+        &__title {
+            display: inline-block;
+            flex-direction: row;
+            text-align: center;
+            margin-top: 32px;
+        }
+        &__title-row {
+            display: inline;
+            text-align: center;
+        }
+        &__registry {
+            margin-top: 12px;
+        }
+        &__cards {
+            flex-direction: column;
+            margin-top: 20px;
+            gap: 16px;
+        }
+        &__card {
+            height: auto;
+            &_second {
+                .about {
+                    &__card-icon {
+                        left: unset;
+                        top: 12px;
+                        right: 12px;
+                    }
+                }
+            }
+            &:last-child {
+                margin-top: 0;
+            }
+        }
+        &__card-front {
+            padding: 50px 30px;
+        }
+        &__card-icon {
+            top: 12px;
+            right: 12px;
+            width: 26px;
+            height: 26px;
+        }
+        &__card-back {
+            padding: 50px 30px;
+        }
+    }
+}

@@ -1,7 +1,5 @@
 // Заголовки, общие БЄМ блоки и проче...
 body {
-    background: linear-gradient(to bottom, #0C0707 70%, #270909 100%);
-    font-family: 'Inter', sans-serif;
     color: white;
 }
 
@@ -19,71 +17,274 @@ a {
     }
 }
 
-.social {
-    display: flex;
-    gap: 15px;
-    &__icon {}
+.btn {
+    height: 44px;
+    border: none;
+    border-radius: 1000px;
+    background: #E9C6AC;
+    padding: 12px 24px;
+    cursor: pointer;
+    color: #1E1E1E;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(6px 0 4px #F26B1C);
+    transition: .6s;
+    text-align: center;
+    &::after {
+        content: '';
+        position: absolute;
+        left: calc(100% - 50px);
+        right: 0;
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        width: 50px;
+        border-radius: 50%;
+        background: linear-gradient(270.07deg, #FFFCE6 21.71%, #FDFD7B 72.47%, #FF8C19 103.31%, #F4B864 121.62%);
+        filter: blur(6px);
+        transition: .4s;
+    }
+    @include any-hover {
+        color: #1E1E1E;
+        filter: drop-shadow(-6px 0 4px #F26B1C);
+        &::after {
+            left: 0;
+            right: calc(100% - 50px);
+            transform: rotate(180deg);
+        }
+    }
+    &__text {
+        position: relative;
+        z-index: 2;
+    }
 }
 
-.code {
-    background: #202020;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    &__header {
-        background: #191919;
-        border-bottom: 1px solid #252525;
-        padding: 15px 20px;
-        border-radius: 20px 20px 0 0;
+a.btn {
+    @include any-hover {
+        opacity: 1;
     }
-    &__title {}
-    &__body {
-        background: #191919;
-        border: 1px solid #252525;
-        margin: 15px 20px;
-        padding: 10px 15px;
-        border-radius: 10px;
-        position: relative;
-        cursor: pointer;
-        &:hover {
-            .code {
-                &__copy {
-                    opacity: .6;
+}
+
+.card-3d {
+    position: relative;
+    perspective: 1500px;
+    cursor: pointer;
+    &__front {
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        background: linear-gradient(0deg, rgba(42, 42, 42, 0.8), rgba(42, 42, 42, 0.8)), linear-gradient(180deg, #41424C 0%, #1D1D1D 123.15%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    &__front-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        transform: scale(1.1);
+    }
+    &__back {
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        transform: rotateX(180deg) rotateY(360deg);
+    }
+}
+
+.text {
+    &_76 {
+        font-size: 76px;
+    }
+    &_50 {
+        font-size: 50px;
+    }
+    &_40 {
+        font-size: 40px;
+    }
+    &_36 {
+        font-size: 36px;
+    }
+    &_26 {
+        font-size: 26px;
+    }
+    &_24 {
+        font-size: 24px;
+    }
+    &_21 {
+        font-size: 21px;
+    }
+    &_18 {
+        font-size: 18px;
+    }
+    &_16 {
+        font-size: 16px;
+    }
+    &_14 {
+        font-size: 14px;
+    }
+    &_13 {
+        font-size: 13px;
+    }
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    &__text {
+        text-transform: uppercase;
+        color: #4C515A;
+        margin: 0 4px 0 0;
+        font-weight: 700;
+    }
+    &__icon {
+        color: inherit;
+        color: #4C515A;
+    }
+}
+
+.input {
+    background-color: #34343B;
+    padding: 15px 12px;
+    border: 1px solid #4C515A;
+    color: white;
+    &:focus {
+        border-color: #989898;
+    }
+}
+
+.checkbox {
+    display: flex;
+    gap: 12px;
+    &__input {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        &:checked {
+            ~ .checkbox {
+                &__box {
+                    .checkbox {
+                        &__icon {
+                            opacity: 1;
+                            transform: none;
+                        }
+                    }
                 }
             }
         }
     }
-    &__text {
-        margin: 0;
-        font-size: 16px;
-        font-family: 'Inika';
+    &__box {
+        width: 20px;
+        flex-shrink: 0;
+        height: 20px;
+        border: 1px solid #4C515A;
+        background-color: #34343B;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
-    &__copy {
-        position: absolute;
-        top: 10px;
-        right: 15px;
+    &__icon {
         opacity: 0;
-        transition: .3s;
-        &:hover {
-            opacity: 1 !important;
+        transform: translateY(-10px);
+        transition: .2s;
+        width: 14px;
+        height: 14px;
+    }
+    &__text {
+        color: #6E6E6E;
+    }
+}
+
+.show-mobile {
+    display: none;
+}
+
+.loader {
+    width: 24px;
+    height: 24px;
+    border: 3px solid black;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@include media($mobile) {
+    .text {
+        &_mobile {
+            &_76 {
+                font-size: 76px;
+            }
+            &_50 {
+                font-size: 50px;
+            }
+            &_40 {
+                font-size: 40px;
+            }
+            &_36 {
+                font-size: 36px;
+            }
+            &_26 {
+                font-size: 26px;
+            }
+            &_24 {
+                font-size: 24px;
+            }
+            &_21 {
+                font-size: 21px;
+            }
+            &_18 {
+                font-size: 18px;
+            }
+            &_16 {
+                font-size: 16px;
+            }
+            &_14 {
+                font-size: 14px;
+            }
+            &_13 {
+                font-size: 13px;
+            }
         }
     }
-}
+    
+    .hide-mobile {
+        display: none;
+    }
+    .show-mobile {
+        display: flex;
+    }
 
-main {
-    display: flex;
-    align-items: center;
-}
-
-.uk-notification {
-    width: 300px;
-    margin-left: -150px;
-}
-
-.uk-notification-message {
-    background-color: #191919;
-    color: white;
-    border-radius: 20px;
-    font-size: 16px;
-    text-align: center;
+    .btn {
+        height: 36px;
+        padding: 7px 24px;
+    }
 }

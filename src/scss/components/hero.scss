@@ -1,84 +1,89 @@
 .hero {
-    width: 100%;
-    margin-bottom: 60px;
-    &__container {
-        display: flex;
-        justify-content: space-between;
-        gap: 40px;
+    background: linear-gradient(179.43deg, #41424C 0.49%, #1E1E1E 95.83%);
+    margin-top: -87px;
+    padding-top: 87px;
+    &__container {}
+    &__title-wrapper {
+        display: inline-flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        text-transform: uppercase;
+        text-align: center;
+        margin-top: 100px;
+        padding: 0 20px;
     }
-    &__left {
-        display: flex;
-        align-items: center;
-        gap: 40px;
+    &__title-row {
+        font-weight: 300;
+        overflow: hidden;
+        &_bold {
+            font-weight: 700;
+        }
+        &_extra {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        &:nth-child(1) {
+            .hero {
+                &__title-row-text {
+                    animation-delay: .4s;
+                }
+            }
+        }
+        &:nth-child(2) {
+            .hero {
+                &__title-row-text {
+                    animation-delay: .8s;
+                }
+            }
+        }
+        &:nth-child(3) {
+            .hero {
+                &__title-row-text {
+                    animation-delay: 1.2s;
+                }
+            }
+        }
+        &:nth-child(4) {
+            .hero {
+                &__title-row-text {
+                    animation-delay: 1.6s;
+                }
+            }
+        }
     }
-    &__name-wrapper {
-        display: flex;
-        flex-direction: column;
+    &__title-row-text {
     }
-    &__name {
-        font-size: 96px;
-        font-weight: bold;
-        text-align: right;
-        margin-bottom: 40px;
-        margin-top: 0;
-    }
-    &__nick {
-        opacity: .5;
-        font-size: 24px;
-        text-align: right;
+    &__title-text {
+        max-width: 420px;
+        text-align: left;
+        font-weight: normal;
+        margin-top: 7px;
+        animation-delay: 2.4s;
     }
     &__img {
+        height: 700px;
+        width: 100%;
         object-fit: contain;
-    }
-    &__right {
-        min-width: 500px;
-    }
-    &__title {}
-    &__code {
-        margin-bottom: 15px;
-    }
-}
-
-@include media($laptop) {
-    .hero {
-        &__name {
-            font-size: 64px;
-        }
-        &__img {
-            width: 200px;
-            height: 200px;
-        }
-    }
-}
-
-@include media($tablet) {
-    .hero {
-        &__container {
-            flex-direction: column;
-            align-items: center;
-        }
+        margin-top: -100px;
+        animation-delay: 2.6s;
     }
 }
 
 @include media($mobile) {
     .hero {
-        &__name {
-            font-size: 36px;
-            margin-bottom: 10px;
+        min-height: 100vh;
+        padding: 40px 0;
+        &__title-wrapper {
+            padding: 0;
         }
-        &__nick {
-            font-size: 18px;
-        }
-        &__left {
-            gap: 20px;
+        &__title-text {
+            text-align: center;
+            text-transform: uppercase;
         }
         &__img {
-            width: 120px;
-            height: 120px;
-            align-self: stretch;
-        }
-        &__right {
-            min-width: 100%;
+            height: 300px;
+            margin-top: 0;
         }
     }
 }

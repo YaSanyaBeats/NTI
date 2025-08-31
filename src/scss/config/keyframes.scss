@@ -1,0 +1,51 @@
+@keyframes gradientRotate {
+    from {
+        transform: none;
+    }
+    15% {
+        transform: translate(0, 150px);
+    }
+    50% {
+        transform: translate(-430px, 150px)
+    }
+    65% {
+        transform: translate(-430px, 0);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes gradientRotateInvert {
+    from {
+        transform: none;
+    }
+    15% {
+        transform: translate(0, -150px);
+    }
+    50% {
+        transform: translate(430px, -150px)
+    }
+    65% {
+        transform: translate(430px, 0);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes gradientGrid {
+    from {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes gradientGridInvert {
+    
+}

@@ -11,9 +11,11 @@
     }
     &__title-row {
         text-align: center;
-        @include notFirst {
-            color: #989898;
-        }
+        color: white;
+
+        // @include notFirst {
+        //     color: #989898;
+        // }
     }
     &__registry {
         display: flex;
@@ -59,11 +61,17 @@
             }
         }
     }
+    &__card-content {
+        position: relative;
+        z-index: 2;
+        pointer-events: none;
+    }
     &__card-icon {
         position: absolute;
         top: 32px;
         right: 32px;
         pointer-events: none;
+        z-index: 2;
     }
     &__card-title {
         font-weight: 700;
@@ -116,6 +124,7 @@
         &__title-row {
             display: inline;
             text-align: center;
+            background-size: 500% 100%;
         }
         &__registry {
             margin-top: 12px;

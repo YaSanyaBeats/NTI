@@ -6,7 +6,6 @@ function init3dCards() {
 
         let front = $(this).find('.card-3d__front');
         let frontBG = $(this).find('.card-3d__front-bg');
-        let back = $(this).find('.card-3d__back');
         let offset = 180;
         let isAnimate = false;
 
@@ -26,10 +25,6 @@ function init3dCards() {
                 'frontBG' : {
                     'transform': `scale(1.1) translate(${pos.x * velocity}px, ${pos.y * velocity}px)`
                 },
-                'back': {
-                    'transform': `rotateX(${360 - offset - pos.y * velocity}deg) rotateY(${360 - pos.x * velocity}deg)`,
-                    'filter': `drop-shadow(${pos.x * velocity}px ${-pos.y * velocity}px 10px rgba(0, 0, 0, 0.2))`,
-                }
             }
         }
 
@@ -40,48 +35,53 @@ function init3dCards() {
             let css = getCSS(event);
             $(front).css(css.front);
             $(frontBG).css(css.frontBG);
-            $(back).css(css.back);
-        }
-
-        let handleClick = (event) => {
-            offset == 180 ? offset = 0 : offset = 180;
-            let css = getCSS(event);
-
-            $(front).css({'transition': '.5s', 'pointer-events': 'none'});
-            $(frontBG).css({'transition': '.5s', 'pointer-events': 'none'});
-            $(back).css({'transition': '.5s', 'pointer-events': 'none'});
-            $(front).css(css.front);
-            $(frontBG).css(css.frontBG);
-            $(back).css(css.back);
-            isAnimate = true;
-
-            setTimeout(() => {
-                $(front).css({'transition': '0s', 'pointer-events': 'all'});
-                $(frontBG).css({'transition': '0s', 'pointer-events': 'all'});
-                $(back).css({'transition': '0s', 'pointer-events': 'all'});
-                isAnimate = false;
-            }, 500)
         }
 
         $(this).on('mousemove', handleMouseMove);
-        $(this).on('click', handleClick);
     });
 }
 
 function initTechnologyTabs() {
     let images = $('.technology__img');
-    $('.technology__left').on('click', function(event) {
-        let parentGroup = $(event.target).parents('.group');
-        if(!parentGroup.length) {
-            return;
+    let text = $('.technology__right-text');
+
+    function handleTechnologyClick(event) {
+        let parentGroup;
+        let currentSlide;
+        if(event?.target) {
+            parentGroup = $(event.target).parents('.group');
+
+            if(!parentGroup.length) {
+                return;
+            }
+
+            $('.technology__svg .group').attr('filter', 'url(#grayscale)');
+            $('.technology__svg .group').attr('transform', 'translate(0,0)');
+
+            $('.technology__left .active').removeClass('active');
+            parentGroup.addClass('active');
+            parentGroup.attr('filter', '');
+            parentGroup.attr('transform', 'translate(0,0)');
+
+            $('.technology__img.active').removeClass('active');
+            
+
+            currentSlide = parentGroup.data('slide');
+        }
+        else {
+            currentSlide = 0;
         }
         
-        $('.technology__left .active').removeClass('active');
-        parentGroup.addClass('active');
-
-        $('.technology__img.active').removeClass('active');
-        $(images[parentGroup.data('slide')]).addClass('active');
-    })
+        let imageNode = images[currentSlide];
+        $(imageNode).addClass('active');
+        text.removeClass('technology__right-text_active');
+        setTimeout(() => {
+            text.html($(imageNode).data('text'));
+            text.addClass('technology__right-text_active');
+        }, 300)
+    }
+    $('.technology__left').on('click', handleTechnologyClick);
+    handleTechnologyClick();
 }
 
 function initPortals() {

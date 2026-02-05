@@ -21,42 +21,33 @@ a {
     height: 44px;
     border: none;
     border-radius: 1000px;
-    background: #E9C6AC;
+    background: linear-gradient(23.27deg, #FFFFFF -2.79%, #1DFFF4 19.99%, #00B3FF 54.25%, #004CF2 173.2%);
     padding: 12px 24px;
     cursor: pointer;
     color: #1E1E1E;
     font-weight: 600;
     position: relative;
     z-index: 2;
-    filter: drop-shadow(6px 0 4px #F26B1C);
-    transition: .6s;
+    transition: .3s;
     text-align: center;
+    overflow: hidden;
     &::after {
         content: '';
         position: absolute;
-        left: calc(100% - 50px);
-        right: 0;
         top: 0;
-        bottom: 0;
+        left: 0;
+        background-color: white;
+        width: 10px;
         height: 100%;
-        width: 50px;
-        border-radius: 50%;
-        background: linear-gradient(270.07deg, #FFFCE6 21.71%, #FDFD7B 72.47%, #FF8C19 103.31%, #F4B864 121.62%);
-        filter: blur(6px);
-        transition: .4s;
+        transform: translateX(-20px) skewX(-30deg);
+        filter: blur(5px);
+        transition: .5s;
     }
     @include any-hover {
         color: #1E1E1E;
-        filter: drop-shadow(-6px 0 4px #F26B1C);
         &::after {
-            left: 0;
-            right: calc(100% - 50px);
-            transform: rotate(180deg);
+            transform: translateX(200px) skew(-30deg);
         }
-    }
-    &__text {
-        position: relative;
-        z-index: 2;
     }
 }
 
@@ -126,6 +117,9 @@ a.btn {
         font-size: 24px;
     }
     &_21 {
+        font-size: 21px;
+    }
+    &_20 {
         font-size: 21px;
     }
     &_18 {
@@ -252,6 +246,9 @@ a.btn {
             &_36 {
                 font-size: 36px;
             }
+            &_32 {
+                font-size: 32px;
+            }
             &_26 {
                 font-size: 26px;
             }
@@ -259,6 +256,9 @@ a.btn {
                 font-size: 24px;
             }
             &_21 {
+                font-size: 21px;
+            }
+            &_20 {
                 font-size: 21px;
             }
             &_18 {

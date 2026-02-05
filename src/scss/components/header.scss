@@ -3,7 +3,8 @@
     padding: 21px 0;
     transition: .3s;
     z-index: 2000;
-    &.uk-active {
+    background-color: #363B46;
+    &.uk-sticky-below {
         background-color: #1E1E1E;
     }
     &__container {

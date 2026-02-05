@@ -2,88 +2,62 @@
     background: linear-gradient(179.43deg, #41424C 0.49%, #1E1E1E 95.83%);
     margin-top: -87px;
     padding-top: 87px;
-    &__container {}
-    &__title-wrapper {
-        display: inline-flex;
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    overflow: hidden;
+    &__container {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
-        flex-wrap: wrap;
+        align-items: start;
+        position: relative;
+        z-index: 2;
+        height: auto;
+        padding-bottom: 50px;
+    }
+    &__title {
         text-transform: uppercase;
-        text-align: center;
-        margin-top: 100px;
-        padding: 0 20px;
+        font-weight: 600;
+        animation-delay: .4s;
     }
-    &__title-row {
-        font-weight: 300;
-        overflow: hidden;
-        &_bold {
-            font-weight: 700;
-        }
-        &_extra {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-        &:nth-child(1) {
-            .hero {
-                &__title-row-text {
-                    animation-delay: .4s;
-                }
-            }
-        }
-        &:nth-child(2) {
-            .hero {
-                &__title-row-text {
-                    animation-delay: .8s;
-                }
-            }
-        }
-        &:nth-child(3) {
-            .hero {
-                &__title-row-text {
-                    animation-delay: 1.2s;
-                }
-            }
-        }
-        &:nth-child(4) {
-            .hero {
-                &__title-row-text {
-                    animation-delay: 1.6s;
-                }
-            }
-        }
-    }
-    &__title-row-text {
-    }
-    &__title-text {
-        max-width: 420px;
-        text-align: left;
-        font-weight: normal;
-        margin-top: 7px;
-        animation-delay: 2.4s;
+    &__text {
+        border-top: 1px solid #989898;
+        padding-top: 20px;
+        max-width: 700px;
+        animation-delay: .8s;
     }
     &__img {
-        height: 700px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100%;
         width: 100%;
-        object-fit: contain;
-        margin-top: -100px;
-        animation-delay: 2.6s;
+        object-fit: cover;
+    }
+    &__btn {
+        margin-top: 32px;
+        width: 200px;
+        animation-delay: 1.2s;
     }
 }
 
 @include media($mobile) {
     .hero {
-        min-height: 100vh;
         padding: 40px 0;
-        &__title-wrapper {
-            padding: 0;
+        margin-top: -40px;
+        &__container {
+            padding-bottom: 0;
+            align-items: stretch;
         }
-        &__title-text {
-            text-align: center;
-            text-transform: uppercase;
+        &__title {
         }
-        &__img {
-            height: 300px;
-            margin-top: 0;
+        &__text {
+        }
+        &__btn {
+            width: 100%;
         }
     }
 }
